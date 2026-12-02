@@ -1,4 +1,4 @@
-package xyz.foulds.aoc.year26.day01;
+package xyz.foulds.aoc.year26.day02;
 
 import java.util.Map;
 import java.util.function.Function;
