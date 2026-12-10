@@ -13,5 +13,7 @@ public class Main {
         final var lines = Files.readAllLines(Paths.get(args[0]))
                 .stream()
                 .toList();
+        final Group group = new Group(lines);
+        IO.println(group.getProduct());
     }
 }
