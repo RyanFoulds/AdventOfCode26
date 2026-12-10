@@ -1,9 +1,7 @@
 package xyz.foulds.aoc.year26.day10;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.function.Predicate;
 
 public class Region {
     private final char[][] grid;
@@ -37,10 +35,31 @@ public class Region {
     }
 
     private long findShelter(final Coord start) {
+        final Set<Coord> visited = new HashSet<>();
+        final Queue<Path> queue = new ArrayDeque<>();
+        visited.add(start);
+        queue.offer(new Path(start, 0L));
+
+        while (!queue.isEmpty()) {
+            final var current = queue.poll();
+            if (shelters.contains(current.c)) {
+                return current.steps;
+            }
+            current.c.next().stream()
+                    .filter(n -> grid[n.i][n.j] != '#')
+                    .filter(visited::add)
+                    .map(n -> new Path(n, current.steps + 1L))
+                    .forEach(queue::offer);
+        }
+
         return 0L;
     }
 
-    private record Coord(int i, int j) {
+    private record Path(Coord c, long steps) { }
 
+    private record Coord(int i, int j) {
+        private List<Coord> next() {
+            return List.of(new Coord(i-1, j), new Coord(i+1, j), new Coord(i, j-1), new Coord(i, j+1));
+        }
     }
 }
