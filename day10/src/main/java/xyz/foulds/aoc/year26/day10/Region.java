@@ -41,18 +41,17 @@ public class Region {
     public long getBroadcastSum() {
         final Set<List<Coord>> visited = new HashSet<>(robotStarts.size());
         final PriorityQueue<SharedPath> queue = new PriorityQueue<>();
-        visited.add(robotStarts);
         queue.offer(new SharedPath(robotStarts, 0, c -> grid[c.i][c.j], c -> minDistances[c.i][c.j]));
 
         while (!queue.isEmpty()) {
             final var current = queue.poll();
+            if (!visited.add(current.robots)) continue;
             if (shelters.containsAll(current.robots)) {
                 return current.steps;
             }
 
             Arrays.stream(Direction.values())
                     .map(current::move)
-                    .filter(sp -> visited.add(sp.robots))
                     .forEach(queue::offer);
         }
         return Long.MAX_VALUE;
@@ -92,16 +91,7 @@ public class Region {
 
         @Override
         public int compareTo(SharedPath other) {
-            final long minRemaining = heuristic();
-            final long otherMinRemaining = other.heuristic();
-            final long bestPossible = minRemaining + steps;
-            final long otherBest = otherMinRemaining + other.steps;
-
-            if (bestPossible < otherBest) {
-                return -1;
-            } else if (bestPossible > otherBest) {
-                return 1;
-            } else return Long.compare(steps, other.steps);
+            return Long.compare(heuristic() + steps, other.heuristic() + other.steps);
         }
     }
 
