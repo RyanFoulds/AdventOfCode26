@@ -29,4 +29,10 @@ public class Group {
                 .mapToLong(Region::getSum)
                 .reduce(1L, (l, r) -> l*r);
     }
+
+    public long getBroadcastProduct() {
+        return regions.stream()
+                .mapToLong(Region::getBroadcastSum)
+                .reduce(1L, (l, r) -> l*r);
+    }
 }

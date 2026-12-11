@@ -15,5 +15,6 @@ public class Main {
                 .toList();
         final Group group = new Group(lines);
         IO.println(group.getProduct());
+        IO.println(group.getBroadcastProduct());
     }
 }
